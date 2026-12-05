@@ -157,18 +157,17 @@ in {
           })
         cfg.users;
 
-        enableImap = false;
-        enableImapSsl = true;
-
-        enableManageSieve = true;
-
-        enableSubmission = true;
-        enableSubmissionSsl = true;
+        listeners = {
+          imap.enable = false;
+          imaps.enable = true;
+          manageSieve.enable = true;
+          submissions.enable = true;
+          submission.enable = true;
+        };
 
         virusScanning = true;
-        localDnsResolver = false;
 
-        dmarcReporting.enable = false;
+        dmarcReporting.enable = true;
 
         systemName = "Nixos Mailserver";
         systemDomain = cfg.mailDomain;

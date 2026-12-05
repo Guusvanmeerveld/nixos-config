@@ -6,14 +6,14 @@
   lib,
   ...
 }: {
-  imports = [
-    (lib.custom.relativeToRoot "nixos")
+  imports =
+    [
+      (lib.custom.relativeToRoot "nixos")
 
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-
-    ./minecraft
-  ];
+      # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ]
+    ++ (lib.custom.umport {paths = [./minecraft];});
 
   boot.tmp.useTmpfs = true;
 
@@ -53,16 +53,7 @@
   };
 
   services = {
-    # Use SystemD's builtin DNS resolver
-    resolved = {
-      enable = true;
-
-      settings.Resolve = {
-        DNSOverTLS = true;
-        DNSSEC = true;
-        Cache = "yes";
-      };
-    };
+    unbound.enable = true;
 
     caddy.virtualHosts =
       # Configure TLS certificates for all subdomains
@@ -150,14 +141,6 @@
         users = {
           "guus" = {
             catchAll = true;
-
-            sieve = {
-              collect = {
-                "Web.Github" = ["github.com"];
-                "Web.Let's Encrypt" = ["letsencrypt.org"];
-                "Games" = ["epicgames.com"];
-              };
-            };
           };
 
           "bitwarden" = {
@@ -189,12 +172,6 @@
         port = 8002;
 
         caddy.url = "https://ntfy.guusvanmeerveld.dev";
-      };
-
-      murmur = {
-        enable = true;
-
-        caddy.hostname = "voice.guusvanmeerveld.dev";
       };
     };
 
