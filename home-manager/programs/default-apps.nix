@@ -24,6 +24,7 @@ in {
       cheese.enable = lib.mkDefault true;
       jellyfin-client.enable = lib.mkDefault true;
       eduvpn.enable = lib.mkDefault true;
+      zapfast.enable = lib.mkDefault true;
     };
   };
 }

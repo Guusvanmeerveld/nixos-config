@@ -22,7 +22,6 @@ in {
         support32Bit = true;
       };
 
-      jack.enable = true;
       pulse.enable = true;
 
       # https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2669

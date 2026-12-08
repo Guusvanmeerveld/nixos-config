@@ -55,10 +55,10 @@ in {
             directory = lib.custom.relativeToRoot "wallpapers";
             directory_dark = lib.custom.relativeToRoot "wallpapers/dark";
 
-            automation = lib.mkIf (cfg.wallpaper == null) {
-              enabled = true;
-              pause_on_fullscreen = true;
-            };
+            # automation = lib.mkIf (cfg.wallpaper == null) {
+            #   enabled = true;
+            #   pause_on_fullscreen = true;
+            # };
 
             default.path = lib.mkIf (cfg.wallpaper != null) cfg.wallpaper;
           };
@@ -117,7 +117,7 @@ in {
 
             launcher_position = "start";
 
-            pinned = ["vesktop" "feishin" "librewolf" "kitty"];
+            pinned = ["vesktop" "zapfast" "feishin" "librewolf" "kitty" "thunderbird"];
           };
 
           idle.behavior = {
