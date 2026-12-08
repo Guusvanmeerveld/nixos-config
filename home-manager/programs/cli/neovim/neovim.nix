@@ -291,6 +291,13 @@ in {
         package = customNeovim.neovim;
         keybind = "$mod+d";
         workspace = 4;
+        desktopFile = "neovim.desktop";
+        mimeApps = [
+          "text/*"
+          "application/xml"
+          "application/json"
+          "application/x-sh"
+        ];
       }
     ];
   };

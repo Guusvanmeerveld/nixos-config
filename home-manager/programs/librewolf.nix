@@ -22,13 +22,10 @@ in {
         appId = "librewolf";
         keybind = "$mod+c";
         workspace = 3;
+        desktopFile = "librewolf.desktop";
+        mimeApps = ["x-scheme-handler/http" "x-scheme-handler/https" "text/html"];
       }
     ];
-
-    xdg.mimeApps.defaultApplications = {
-      "x-scheme-handler/http" = "librewolf.desktop";
-      "x-scheme-handler/https" = "librewolf.desktop";
-    };
 
     home.sessionVariables = {
       MOZ_ENABLE_WAYLAND = 1;
@@ -200,6 +197,22 @@ in {
                   }
                 ];
               }
+              "separator"
+              {
+                name = "University";
+                toolbar = true;
+
+                bookmarks = [
+                  {
+                    name = "Brightspace";
+                    url = "https://brightspace.ru.nl";
+                  }
+                  {
+                    name = "Osiris";
+                    url = "http://ru.osiris-student.nl/";
+                  }
+                ];
+              }
             ];
           };
 
@@ -313,8 +326,16 @@ in {
           };
         };
 
-        clipit = {
-          inherit settings userChrome userContent;
+        clipit = let
+          clipitSettings =
+            settings
+            // {
+              "browser.startup.homepage" = "https://tms.clipit.nl/tms/clipit/home.aspx";
+            };
+        in {
+          inherit userChrome userContent;
+
+          settings = clipitSettings;
 
           id = 1;
 
@@ -382,6 +403,10 @@ in {
                   {
                     name = "RSS Lookup for current site";
                     url = "javascript:(function(){var currentUrl=window.location.href; var encodedUrl=encodeURIComponent(currentUrl); var targetUrl='https://www.rsslookup.com/?url='+encodedUrl; window.open(targetUrl,'_blank','noreferrer');})();";
+                  }
+                  {
+                    name = "RSS lookup for podcast";
+                    url = "https://rss.com/tools/find-my-feed/";
                   }
                 ];
               }

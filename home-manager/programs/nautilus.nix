@@ -20,15 +20,13 @@ in {
         inherit package;
         keybind = "$mod+e";
         appId = "org.gnome.Nautilus";
+        desktopFile = "org.gnome.Nautilus.desktop";
+        mimeApps = ["inode/directory"];
       }
     ];
 
     home.packages = [
       package
     ];
-
-    xdg.mimeApps.defaultApplications = {
-      "inode/directory" = ["org.gnome.Nautilus.desktop"];
-    };
   };
 }
