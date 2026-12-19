@@ -1,10 +1,6 @@
 # Custom packages, that can be defined similarly to ones from nixpkgs
 # You can build them using 'nix build .#example'
 {pkgs}: rec {
-  cleanuparr = pkgs.callPackage ./cleanuparr {};
-  qbittorrent-net-client = pkgs.callPackage ./cleanuparr/qbittorrent {};
-  transmission-net-client = pkgs.callPackage ./cleanuparr/transmission {};
-
   openconnect-saml = pkgs.callPackage ./openconnect-saml.nix {};
 
   caddy-with-plugins = pkgs.callPackage ./caddy-with-plugins.nix {};
@@ -17,7 +13,7 @@
   firefox = import ./firefox {inherit pkgs;};
 
   export = {
-    inherit free-epic-games caddy-with-plugins cleanuparr qbittorrent-net-client transmission-net-client openconnect-saml;
+    inherit free-epic-games caddy-with-plugins openconnect-saml;
     inherit (firefox.themes) blur mono;
     inherit (kodiPackages) hue-service;
   };

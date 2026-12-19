@@ -10,7 +10,7 @@ in {
     services.cleanuparr = {
       enable = lib.mkEnableOption "Enable Cleanuparr, a cleanup service for the *arr applications";
 
-      package = lib.mkPackageOption pkgs.custom "cleanuparr" {};
+      package = lib.mkPackageOption pkgs "cleanuparr" {};
 
       port = lib.mkOption {
         type = lib.types.ints.u16;
