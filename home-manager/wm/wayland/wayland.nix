@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: let
-  cfg = config. custom.wm.wayland;
+  cfg = config.custom.wm.wayland;
 in {
   options = {
     custom.wm.wayland = {

@@ -58,12 +58,12 @@ in {
     appsWithMimeApps = lib.filter (app: lib.length app.mimeApps != 0) cfg;
 
     mimeApps = lib.flatten (map ({
-      mimeApps,
-      desktopFile,
-      ...
-    }:
-      map (mimeApp: {inherit mimeApp desktopFile;}) mimeApps)
-    appsWithMimeApps);
+        mimeApps,
+        desktopFile,
+        ...
+      }:
+        map (mimeApp: {inherit mimeApp desktopFile;}) mimeApps)
+      appsWithMimeApps);
   in
     lib.listToAttrs (map (app: {
         name = app.mimeApp;

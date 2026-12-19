@@ -127,35 +127,36 @@ in {
         inherit fqdn;
         domains = [cfg.mailDomain];
 
-        accounts = mapAttrs' (username: userOptions: let
-          folderMoves = userOptions.sieve.collect;
-        in
-          nameValuePair "${username}@${cfg.mailDomain}" {
-            inherit (userOptions) sendOnly;
+        accounts =
+          mapAttrs' (username: userOptions: let
+            folderMoves = userOptions.sieve.collect;
+          in
+            nameValuePair "${username}@${cfg.mailDomain}" {
+              inherit (userOptions) sendOnly;
 
-            sieveScript = mkIf (folderMoves != {}) ''
-              require ["fileinto", "mailbox", "regex"];
+              sieveScript = mkIf (folderMoves != {}) ''
+                require ["fileinto", "mailbox", "regex"];
 
-              ${concatLines (mapAttrsToList (folderName: senders: ''
-                  if header :regex "from" "${concatStringsSep "|" senders}" {
-                    fileinto :create "${folderName}";
-                    stop;
-                  }
-                '')
-                folderMoves)}
+                ${concatLines (mapAttrsToList (folderName: senders: ''
+                    if header :regex "from" "${concatStringsSep "|" senders}" {
+                      fileinto :create "${folderName}";
+                      stop;
+                    }
+                  '')
+                  folderMoves)}
 
-              # This must be the last rule, it will check if list-id is set, and
-              # file the message into the Lists folder for further investigation
-              elsif header :matches "list-id" "<?*>" {
-                fileinto :create "Lists";
-                stop;
-              }
-            '';
+                # This must be the last rule, it will check if list-id is set, and
+                # file the message into the Lists folder for further investigation
+                elsif header :matches "list-id" "<?*>" {
+                  fileinto :create "Lists";
+                  stop;
+                }
+              '';
 
-            hashedPasswordFile = userOptions.passwordFile;
-            catchAll = optionals userOptions.catchAll [cfg.mailDomain];
-          })
-        cfg.users;
+              hashedPasswordFile = userOptions.passwordFile;
+              catchAll = optionals userOptions.catchAll [cfg.mailDomain];
+            })
+          cfg.users;
 
         listeners = {
           imap.enable = false;

@@ -114,11 +114,11 @@ in {
           inherit (cfg) output;
 
           workspaceOutputAssign = lib.flatten (map (assignment: (map (workspace: {
-              workspace = toString workspace;
-              inherit (assignment) output;
-            })
-            assignment.workspaces))
-          cfg.workspaceOutputAssign);
+                workspace = toString workspace;
+                inherit (assignment) output;
+              })
+              assignment.workspaces))
+            cfg.workspaceOutputAssign);
 
           input =
             cfg.input
@@ -289,8 +289,8 @@ in {
                   name = keybind;
                   value = "exec ${runnable}";
                 }) (builtins.filter (application:
-                  application.keybind != null)
-                config.custom.wm.applications))
+                    application.keybind != null)
+                  config.custom.wm.applications))
             )
           ];
 
@@ -307,8 +307,8 @@ in {
               app_id = "^${appId}$";
             })
             applications) (builtins.groupBy (application: toString application.workspace) (builtins.filter (application:
-            application.workspace != null && application.appId != null)
-          (lib.filter (app: app.appId != null && app.workspace != null) config.custom.wm.applications)));
+              application.workspace != null && application.appId != null)
+            (lib.filter (app: app.appId != null && app.workspace != null) config.custom.wm.applications)));
         };
       };
     };
