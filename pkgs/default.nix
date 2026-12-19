@@ -1,8 +1,6 @@
 # Custom packages, that can be defined similarly to ones from nixpkgs
 # You can build them using 'nix build .#example'
 {pkgs}: rec {
-  samsung-jellyfin-installer = pkgs.callPackage ./samsung-jellyfin-installer {};
-
   cleanuparr = pkgs.callPackage ./cleanuparr {};
   qbittorrent-net-client = pkgs.callPackage ./cleanuparr/qbittorrent {};
   transmission-net-client = pkgs.callPackage ./cleanuparr/transmission {};
@@ -19,10 +17,8 @@
   firefox = import ./firefox {inherit pkgs;};
 
   export = {
-    inherit free-epic-games caddy-with-plugins cleanuparr qbittorrent-net-client transmission-net-client samsung-jellyfin-installer openconnect-saml;
+    inherit free-epic-games caddy-with-plugins cleanuparr qbittorrent-net-client transmission-net-client openconnect-saml;
     inherit (firefox.themes) blur mono;
     inherit (kodiPackages) hue-service;
-
-    # romm-docker = dockerPackages.romm;
   };
 }
