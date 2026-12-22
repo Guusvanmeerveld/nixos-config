@@ -7,7 +7,7 @@
 
   devices = {
     "phone" = {
-      id = "PYX3DUO-3KE5MGU-5DSYFSX-CEDXULA-KSABFMJ-4C3H2CZ-LHCXPGW-DWIZHQC";
+      id = "64RI3JV-UESMGB3-COACXED-ZBDOZLW-M5IDEPX-JNZS3QH-QFLDL3H-7VU52QN";
       addresses = ["tcp://10.10.10.4:22000"];
     };
 
@@ -65,7 +65,7 @@
 
     "documents" = {
       label = "Documents";
-      devices = ["sunflower" "thuisthuis" "desktop" "framework-13"];
+      devices = ["sunflower" "thuisthuis" "desktop" "framework-13" "phone"];
     };
 
     "desktop-pictures" = {
@@ -151,6 +151,12 @@ in {
 
     # Don't create default 'Sync' folder.
     systemd.services.syncthing.environment.STNODEFAULTFOLDER = "true";
+
+    custom.services.restic.client.backups.syncthing = {
+      files = [
+        config.services.syncthing.dataDir
+      ];
+    };
 
     services = {
       caddy = lib.mkIf (cfg.enable && cfg.caddy.enable) {
