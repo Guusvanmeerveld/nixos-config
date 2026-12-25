@@ -37,8 +37,13 @@ in {
                 description = "Path to the password file for this user";
               };
 
-              catchAll = mkEnableOption "Make this account a catch all address for this server";
               sendOnly = mkEnableOption "Make this account send only";
+
+              aliases = mkOption {
+                type = listOf str;
+                default = [];
+                description = "Aliases for address";
+              };
 
               sieve = {
                 collect = mkOption {
@@ -82,7 +87,6 @@ in {
       concatStringsSep
       concatLines
       nameValuePair
-      optionals
       ;
 
     fqdn = "${cfg.domainPrefix}.${cfg.mailDomain}";
@@ -132,7 +136,7 @@ in {
             folderMoves = userOptions.sieve.collect;
           in
             nameValuePair "${username}@${cfg.mailDomain}" {
-              inherit (userOptions) sendOnly;
+              inherit (userOptions) sendOnly aliases;
 
               sieveScript = mkIf (folderMoves != {}) ''
                 require ["fileinto", "mailbox", "regex"];
@@ -154,7 +158,6 @@ in {
               '';
 
               hashedPasswordFile = userOptions.passwordFile;
-              catchAll = optionals userOptions.catchAll [cfg.mailDomain];
             })
           cfg.users;
 
@@ -167,8 +170,8 @@ in {
         };
 
         virusScanning = true;
-
         dmarcReporting.enable = true;
+        srs.enable = true;
 
         systemName = "Nixos Mailserver";
         systemDomain = cfg.mailDomain;

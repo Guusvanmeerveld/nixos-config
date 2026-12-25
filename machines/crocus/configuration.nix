@@ -1,11 +1,7 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-{
-  config,
-  lib,
-  ...
-}: {
+{lib, ...}: {
   imports =
     [
       (lib.custom.relativeToRoot "nixos")
@@ -22,14 +18,6 @@
 
     # We use systemd-networkd for configuring default interface
     useDHCP = false;
-
-    nameservers = [
-      "9.9.9.9"
-      "149.112.112.112"
-      # Ipv6 is not configured on Oracle cloud free tier
-      # "2620:fe::fe"
-      # "2620:fe::9"
-    ];
   };
 
   systemd.network = {
@@ -46,14 +34,22 @@
         DNSSEC = true;
       };
 
-      dns = config.networking.nameservers;
-
       linkConfig.RequiredForOnline = "routable";
     };
   };
 
   services = {
-    unbound.enable = true;
+    unbound = {
+      enable = true;
+
+      settings = {
+        forward-zone = {
+          name = "guusvanmeerveld.dev.";
+          forward-addr = "10.10.10.1";
+        };
+      };
+    };
+    resolved.enable = false;
 
     caddy.virtualHosts =
       # Configure TLS certificates for all subdomains
@@ -140,7 +136,9 @@
 
         users = {
           "guus" = {
-            catchAll = true;
+            aliases = [
+              "@guusvanmeerveld.dev"
+            ];
           };
 
           "bitwarden" = {
